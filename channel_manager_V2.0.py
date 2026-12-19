@@ -94,9 +94,88 @@ def edit_channel(channels):
         channels[ch] = msg
     print("✅ Channel updated.")
 
+# === manual link whitelist (read by autocomment.py) ===
+INVISIBLE_RE = re.compile(r'[\u200b-\u200f\u202a-\u202e\u2066-\u2069\ufeff]')
+LINK_RE = re.compile(r'tg://\S+|(?:[\w-]+\.)+[a-z]{2,}(?::\d+)?(?:[/?#]\S*)?')
+
+def norm_link(s):
+    # keep in sync with norm_link in autocomment.py
+    s = INVISIBLE_RE.sub("", s or "").strip().lower()
+    if s.startswith("@"):
+        s = "t.me/" + s[1:]
+    s = re.sub(r'^https?://', '', s)
+    s = re.sub(r'^www\.', '', s)
+    s = re.sub(r'^telegram\.(me|dog)(?=/|$)', 't.me', s)
+    return s.rstrip('/.,!?:;؟')
+
+def list_whitelist(whitelist):
+    if not whitelist:
+        print("Manual whitelist is empty.")
+        return
+    print("Manual whitelist:")
+    for i, link in enumerate(whitelist, 1):
+        print(f"  {i}. {link}")
+
+def add_links(whitelist):
+    items = input("Enter link(s) or @username (space separated): ").split()
+    for item in items:
+        link = INVISIBLE_RE.sub("", item).strip(",،")
+        if not link:
+            continue
+        key = norm_link(link)
+        if not LINK_RE.fullmatch(key):
+            print(f"❌ Not a link: {link}")
+        elif key in map(norm_link, whitelist):
+            print(f"❌ Already in whitelist: {link}")
+        else:
+            whitelist.append(link)
+            print(f"✅ Added: {link}")
+
+def delete_links(whitelist):
+    list_whitelist(whitelist)
+    if not whitelist:
+        return
+    remove = []
+    for item in input("Enter number(s) or link(s) to delete (space separated): ").split():
+        item = item.strip(",،")
+        if not item:
+            continue
+        if item.isdecimal():
+            n = int(item)
+            matches = [whitelist[n - 1]] if 1 <= n <= len(whitelist) else []
+        else:
+            matches = [x for x in whitelist if norm_link(x) == norm_link(item)]
+        if matches:
+            remove += matches
+        else:
+            print(f"❌ Not found: {item}")
+    for link in dict.fromkeys(remove):
+        whitelist.remove(link)
+        print(f"✅ Removed: {link}")
+
+def manage_whitelist(whitelist):
+    while True:
+        print("\nLink whitelist:")
+        print(" 1) List links")
+        print(" 2) Add link")
+        print(" 3) Delete link")
+        print(" 4) Back")
+        choice = input("Choice [1-4]: ").strip()
+        if choice == "1":
+            list_whitelist(whitelist)
+        elif choice == "2":
+            add_links(whitelist)
+        elif choice == "3":
+            delete_links(whitelist)
+        elif choice == "4":
+            break
+        else:
+            print("❌ Invalid choice.")
+
 def main():
     cfg = load_cfg()
     channels = cfg.get("channels", {})
+    whitelist = cfg.get("whitelist", [])
     while True:
         print("\nMenu:")
         print(" 1) List channels")
@@ -104,7 +183,8 @@ def main():
         print(" 3) Delete channel")
         print(" 4) Edit channel")
         print(" 5) Save & Exit")
-        choice = input("Choice [1-5]: ").strip()
+        print(" 6) Link whitelist")
+        choice = input("Choice [1-6]: ").strip()
         if choice == "1":
             list_channels(channels)
         elif choice == "2":
@@ -115,9 +195,12 @@ def main():
             edit_channel(channels)
         elif choice == "5":
             cfg["channels"] = channels
+            cfg["whitelist"] = whitelist
             save_cfg(cfg)
             print("✅ Saved to config.json. Exiting.")
             break
+        elif choice == "6":
+            manage_whitelist(whitelist)
         else:
             print("❌ Invalid choice.")
 

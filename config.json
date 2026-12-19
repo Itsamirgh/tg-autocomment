@@ -42,19 +42,6 @@
       ],
       "frequency": 1
     },
-    "alonews": {
-      "messages": [
-        "عجب",
-        "چی بگم والا",
-        "🚶‍♂️🚶‍♂️🚶‍♂️🚶‍♂️🚶‍♂️🚶‍♂️🚶‍♂️\n.",
-        "هعیییییییی",
-        "چه میشه کرد",
-        "🤨🤨🤨🤨🤨\n.",
-        "آها",
-        "اول"
-      ],
-      "frequency": 4
-    },
     "MLStrategy": {
       "messages": [
         "عجب",
@@ -66,7 +53,7 @@
         "آها",
         "اول"
       ],
-      "frequency": 5
+      "frequency": 2
     },
     "IranianMinds": {
       "messages": [
@@ -92,7 +79,7 @@
         "آها",
         "اول"
       ],
-      "frequency": 5
+      "frequency": 2
     },
     "Bad_Twitty": {
       "messages": [
@@ -131,7 +118,7 @@
         "آها",
         "اول"
       ],
-      "frequency": 5
+      "frequency": 2
     },
     "nikotiinn_text": {
       "messages": [
@@ -183,7 +170,7 @@
         "آها",
         "اول"
       ],
-      "frequency": 4
+      "frequency": 2
     },
     "kh_mx": {
       "messages": [
@@ -235,7 +222,7 @@
         "آها",
         "اول"
       ],
-      "frequency": 3
+      "frequency": 2
     },
     "My_Mdrese": {
       "messages": [
@@ -326,7 +313,7 @@
         "آها",
         "اول"
       ],
-      "frequency": 4
+      "frequency": 2
     },
     "AiMusical": {
       "messages": [
@@ -378,7 +365,7 @@
         "آها",
         "اول"
       ],
-      "frequency": 4
+      "frequency": 2
     },
     "ga_os": {
       "messages": [
@@ -391,7 +378,7 @@
         "آها",
         "اول"
       ],
-      "frequency": 3
+      "frequency": 2
     },
     "km_ap": {
       "messages": [
@@ -404,7 +391,7 @@
         "آها",
         "اول"
       ],
-      "frequency": 4
+      "frequency": 2
     },
     "perspolisirfans": {
       "messages": [
@@ -413,11 +400,11 @@
         "🚶‍♂️🚶‍♂️🚶‍♂️🚶‍♂️🚶‍♂️🚶‍♂️🚶‍♂️\n.",
         "هعیییییییی",
         "چه میشه کرد",
-        "خاور میانه درست نمیشه",
+        "🤨🤨🤨🤨🤨\n.",
         "آها",
         "اول"
       ],
-      "frequency": 3
+      "frequency": 2
     },
     "kh_b2": {
       "messages": [
@@ -431,6 +418,61 @@
         "اول"
       ],
       "frequency": 3
+    },
+    "Radiokocsher": {
+      "messages": [
+        "عجب",
+        "چی بگم والا",
+        "🚶‍♂️🚶‍♂️🚶‍♂️🚶‍♂️🚶‍♂️🚶‍♂️🚶‍♂️\n.",
+        "هعیییییییی",
+        "چه میشه کرد",
+        "🤨🤨🤨🤨🤨\n.",
+        "آها",
+        "اول"
+      ],
+      "frequency": 1
+    },
+    "AloNews": {
+      "messages": [
+        "عجب",
+        "چی بگم والا",
+        "🚶‍♂️🚶‍♂️🚶‍♂️🚶‍♂️🚶‍♂️🚶‍♂️🚶‍♂️\n.",
+        "هعیییییییی",
+        "چه میشه کرد",
+        "🤨🤨🤨🤨🤨\n.",
+        "آها",
+        "اول"
+      ],
+      "frequency": 3
     }
-  }
+  },
+  "whitelist": [
+    "@khbar1fori",
+    "@News1Fori",
+    "@akbar_moham",
+    "https://t.me/AhngQoflim",
+    "@IRKhbarFori",
+    "https://t.me/nikotinn_text",
+    "https://t.me/ItalyAcademy",
+    "https://www.classcentral.com/collection/free-certificates?free=true",
+    "@khabarfarda_tv",
+    "@XboxOneShops",
+    "@Xboxstoreadmin",
+    "@Xboxstore_2",
+    "https://t.me/DMITRY_AMOZESH",
+    "https://t.me/DMITRY_REZAYAT",
+    "https://t.me/SOULS_GATHERING",
+    "https://t.me/DMIITRY_SHOP",
+    "https://t.me/DMIITRY_SUPPORT",
+    "@FutMixAdmin1",
+    "https://futfa.net/",
+    "@My_Mdrese",
+    "https://www.instagram.com/eafc_prime?igsh=MXVyb2I3cmJzN2J1bQ==",
+    "https://t.me/EAFC_PRIMEGROUP",
+    "https://t.me/EAFC_PRIME",
+    "@iranni_news",
+    "http://Akharinkhodro.ir",
+    "@Zapas_havadaran",
+    "@AkhbarTelFori"
+  ]
 }

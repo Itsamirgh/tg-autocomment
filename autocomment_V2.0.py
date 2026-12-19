@@ -12,6 +12,7 @@ from telethon.tl.types import (
     MessageEntityMentionName
 )
 from telethon.errors import FloodWaitError, ChannelPrivateError
+from telethon.helpers import add_surrogate, del_surrogate
 from aiohttp import web
 
 # Load settings
@@ -162,38 +163,106 @@ def expand_mention_token(token: str, orig_text: str, raw_text: str):
             return m
     return mentions[0]
 
+# === whitelist: manual links (channel_manager.py) + IDs of all configured channels ===
+INVISIBLE_RE = re.compile(r'[\u200b-\u200f\u202a-\u202e\u2066-\u2069\ufeff]')
+FULL_URL_RE = re.compile(
+    r'(?:https?://)?(?:[a-z0-9_-]+\.)+[a-z]{2,}(?![a-z0-9_-])'
+    r'(?::\d+)?(?:[/?#][^\s<>"\'()\[\]{}«»،؛]*)?',
+    re.IGNORECASE)
+
+def norm_link(s: str) -> str:
+    # https://www.Telegram.me/Abc/ , t.me/abc and @abc all become "t.me/abc"
+    s = INVISIBLE_RE.sub("", s or "").strip().lower()
+    if s.startswith("@"):
+        s = "t.me/" + s[1:]
+    s = re.sub(r'^https?://', '', s)
+    s = re.sub(r'^www\.', '', s)
+    s = re.sub(r'^telegram\.(me|dog)(?=/|$)', 't.me', s)
+    return s.rstrip('/.,!?:;؟')
+
+MANUAL_LINKS = [norm_link(x) for x in cfg.get("whitelist", [])]
+MANUAL_LINKS = [x for x in MANUAL_LINKS if x]
+# every channel in config is whitelisted automatically ("name", "@name" or a t.me link)
+CHANNEL_LINKS = [norm_link(c) if norm_link(c).startswith("t.me/") else "t.me/" + norm_link(c)
+                 for c in channels]
+WHITELIST = MANUAL_LINKS + CHANNEL_LINKS
+# a "t.me/name" entry also allows the "@name" mention
+WHITELIST_MENTIONS = {a[len("t.me/"):] for a in WHITELIST if re.fullmatch(r't\.me/[a-z0-9_]+', a)}
+
+def entity_text(text: str, ent) -> str:
+    # Telegram offsets/lengths are UTF-16 units, so plain slicing breaks after emojis
+    return del_surrogate(add_surrogate(text)[ent.offset: ent.offset + ent.length])
+
+def is_whitelisted(link: str) -> bool:
+    u = norm_link(link)
+    host = re.split(r'[/?#:]', u, maxsplit=1)[0]
+    for a in WHITELIST:
+        # exact link, or anything below it (t.me/abc allows t.me/abc/12, not t.me/abcd)
+        if u == a or u.startswith((a + "/", a + "?", a + "#", a + "&")):
+            return True
+        # a bare domain also covers its subdomains
+        if "/" not in a and host.endswith("." + a):
+            return True
+    return False
+
+def strip_whitelisted(text: str, entities):
+    """Remove whitelisted links and mentions before the normal checks."""
+    s = add_surrogate(text)  # same units as Telegram offsets
+    kept = []
+    for ent in entities or []:
+        start, end = ent.offset, ent.offset + ent.length
+        part = del_surrogate(s[start:end])
+        if isinstance(ent, MessageEntityTextUrl):
+            # only the hidden address is skipped; its visible label is still checked
+            if is_whitelisted(ent.url):
+                print(" Whitelisted:", ent.url)
+                continue
+        elif ((isinstance(ent, MessageEntityUrl) and is_whitelisted(part)) or
+              (isinstance(ent, MessageEntityMention) and part.lstrip("@").lower() in WHITELIST_MENTIONS)):
+            print(" Whitelisted:", part)
+            s = s[:start] + " " * (end - start) + s[end:]
+            continue
+        kept.append(ent)
+    text = del_surrogate(s)
+
+    # same for links/mentions that Telegram did not mark as entities
+    text = FULL_URL_RE.sub(lambda m: " " * len(m[0]) if is_whitelisted(m[0]) else m[0], text)
+    text = re.sub(r'(?<![A-Za-z0-9_])@([A-Za-z0-9_]+)',
+                  lambda m: " " * len(m[0]) if m[1].lower() in WHITELIST_MENTIONS else m[0], text)
+    return text, kept
+
 @client.on(events.NewMessage(chats=list(channels.keys())))
 async def comment_on_post(event):
     channel_key = event.chat.username
     channel_username = (channel_key or "").lower()
     msg = event.message
 
-    orig_text = event.raw_text or ""
-    raw = remove_zwsp(orig_text)
-
     print("---- new post ----")
     print("channel_key:", channel_key)
+
+    orig_text, entities = strip_whitelisted(event.raw_text or "", msg.entities)
+    raw = remove_zwsp(orig_text)
 
     discovered_urls = []
     discovered_mentions = []
     hidden_mention_found = False
 
-    for ent in msg.entities or []:
+    for ent in entities:
         try:
             if isinstance(ent, MessageEntityTextUrl):
                 u = getattr(ent, "url", None)
                 if u:
                     discovered_urls.append(norm_token(u))
                 else:
-                    discovered_urls.append(norm_token(orig_text[ent.offset: ent.offset + ent.length]))
+                    discovered_urls.append(norm_token(entity_text(orig_text, ent)))
             elif isinstance(ent, MessageEntityUrl):
                 try:
-                    discovered_urls.append(norm_token(orig_text[ent.offset: ent.offset + ent.length]))
+                    discovered_urls.append(norm_token(entity_text(orig_text, ent)))
                 except Exception:
                     discovered_urls.append(norm_token(getattr(ent, "url", "") or str(ent)))
             elif isinstance(ent, MessageEntityMention):
                 try:
-                    snippet = orig_text[ent.offset: ent.offset + ent.length]
+                    snippet = entity_text(orig_text, ent)
                     m = MENTION_RE.search(snippet)
                     if m:
                         discovered_mentions.append(norm_username(m.group(0)))
@@ -445,6 +514,7 @@ async def main():
     await runner.setup()
     await web.TCPSite(runner, "0.0.0.0", port).start()
     print(f"🌐 Health on http://0.0.0.0:{port}/health")
+    print(f"📋 Whitelist: {len(MANUAL_LINKS)} manual link(s) + {len(CHANNEL_LINKS)} channel ID(s)")
     print("🚀 Bot starting…")
     await client.start()
     print("✅ Bot is online")
