@@ -445,19 +445,6 @@
       ],
       "frequency": 3
     },
-    "https://t.me/+v44_tYCCjDYzZWQ8": {
-      "messages": [
-        "عجب",
-        "چی بگم والا",
-        "🚶‍♂️🚶‍♂️🚶‍♂️🚶‍♂️🚶‍♂️🚶‍♂️🚶‍♂️\n.",
-        "هعیییییییی",
-        "چه میشه کرد",
-        "🤨🤨🤨🤨🤨\n.",
-        "آها",
-        "اول"
-      ],
-      "frequency": 1
-    },
     "akharin_khodro": {
       "messages": [
         "عجب",
@@ -510,7 +497,7 @@
       ],
       "frequency": 2
     },
-    "khabar_18": {
+    "Gilin_gilin": {
       "messages": [
         "عجب",
         "چی بگم والا",
@@ -523,7 +510,7 @@
       ],
       "frequency": 2
     },
-    "Gilin_gilin": {
+    "khabari_18": {
       "messages": [
         "عجب",
         "چی بگم والا",
@@ -548,6 +535,19 @@
         "اول"
       ],
       "frequency": 1
+    },
+    "footballvision2": {
+      "messages": [
+        "عجب",
+        "چی بگم والا",
+        "🚶‍♂️🚶‍♂️🚶‍♂️🚶‍♂️🚶‍♂️🚶‍♂️🚶‍♂️\n.",
+        "هعیییییییی",
+        "چه میشه کرد",
+        "🤨🤨🤨🤨🤨\n.",
+        "آها",
+        "اول"
+      ],
+      "frequency": 2
     },
     "Medicine_stu": {
       "messages": [
@@ -586,7 +586,7 @@
         "آها",
         "اول"
       ],
-      "frequency": 2
+      "frequency": 1
     }
   },
   "whitelist": [
