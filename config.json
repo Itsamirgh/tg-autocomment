@@ -510,7 +510,33 @@
       ],
       "frequency": 2
     },
-    "Gilin": {
+    "khabar_18": {
+      "messages": [
+        "عجب",
+        "چی بگم والا",
+        "🚶‍♂️🚶‍♂️🚶‍♂️🚶‍♂️🚶‍♂️🚶‍♂️🚶‍♂️\n.",
+        "هعیییییییی",
+        "چه میشه کرد",
+        "🤨🤨🤨🤨🤨\n.",
+        "آها",
+        "اول"
+      ],
+      "frequency": 2
+    },
+    "Gilin_gilin": {
+      "messages": [
+        "عجب",
+        "چی بگم والا",
+        "🚶‍♂️🚶‍♂️🚶‍♂️🚶‍♂️🚶‍♂️🚶‍♂️🚶‍♂️\n.",
+        "هعیییییییی",
+        "چه میشه کرد",
+        "🤨🤨🤨🤨🤨\n.",
+        "آها",
+        "اول"
+      ],
+      "frequency": 2
+    },
+    "Azadtnb1": {
       "messages": [
         "عجب",
         "چی بگم والا",
@@ -523,7 +549,46 @@
       ],
       "frequency": 1
     },
-    "khabar18": {
+    "footballvision2": {
+      "messages": [
+        "عجب",
+        "چی بگم والا",
+        "🚶‍♂️🚶‍♂️🚶‍♂️🚶‍♂️🚶‍♂️🚶‍♂️🚶‍♂️\n.",
+        "هعیییییییی",
+        "چه میشه کرد",
+        "🤨🤨🤨🤨🤨\n.",
+        "آها",
+        "اول"
+      ],
+      "frequency": 2
+    },
+    "Medicine_stu": {
+      "messages": [
+        "عجب",
+        "چی بگم والا",
+        "🚶‍♂️🚶‍♂️🚶‍♂️🚶‍♂️🚶‍♂️🚶‍♂️🚶‍♂️\n.",
+        "هعیییییییی",
+        "چه میشه کرد",
+        "🤨🤨🤨🤨🤨\n.",
+        "آها",
+        "اول"
+      ],
+      "frequency": 1
+    },
+    "Azaadnews": {
+      "messages": [
+        "عجب",
+        "چی بگم والا",
+        "🚶‍♂️🚶‍♂️🚶‍♂️🚶‍♂️🚶‍♂️🚶‍♂️🚶‍♂️\n.",
+        "هعیییییییی",
+        "چه میشه کرد",
+        "🤨🤨🤨🤨🤨\n.",
+        "آها",
+        "اول"
+      ],
+      "frequency": 1
+    },
+    "varzesh3_3o": {
       "messages": [
         "عجب",
         "چی بگم والا",
@@ -565,6 +630,16 @@
     "http://Akharinkhodro.ir",
     "@Zapas_havadaran",
     "@AkhbarTelFori",
-    "@akhbariran_newsh"
+    "@akhbariran_newsh",
+    "@Footballi_Apps",
+    "https://t.me/news_meyar",
+    "https://student.meyar.iau.ir",
+    "@Tweeter_Azad1",
+    "http://Instagram.com/azadtnb",
+    "https://t.me/Azadtnb1",
+    "https://t.me/addlist/HNpLJKJkXFFjNmU8",
+    "https://t.me/+9iMTbWuL2lA4YjQ0",
+    "@Gilin",
+    "@khabar18"
   ]
 }
